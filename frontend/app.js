@@ -60,6 +60,11 @@ const previewReloadBtn  = $('preview-reload-btn');
 // ── Initialise ────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   loadBuildHistory();
+  // Detect mock mode on startup even before any builds exist
+  fetch('/api/mock-predict?commitMessage=')
+    .then(r => r.json())
+    .then(d => setModeBadge(d.mockMode))
+    .catch(() => {});
 });
 
 // Cycle through demo repos on click
@@ -454,8 +459,16 @@ function triggerBuild(commitHash, shortHash, commitMessage, commitAuthor = '', c
       // Show inline iframe preview
       showPreview(activeBuildId, activeBuildHostPort, activeBuildMockMode);
 
-      // Also auto-open in a new tab so user can see the full deployed view
-      setTimeout(() => window.open(previewUrl, '_blank'), 600);
+      // Append a clickable "open in new tab" notice in the log (browsers block
+      // window.open called from async SSE callbacks — user must click instead)
+      const notice = document.createElement('a');
+      notice.href   = previewUrl;
+      notice.target = '_blank';
+      notice.rel    = 'noopener noreferrer';
+      notice.style.cssText = 'color:var(--green);text-decoration:underline;cursor:pointer;';
+      notice.textContent   = `\n↗ Open preview in new tab → ${previewUrl}`;
+      logOutput.appendChild(notice);
+      logOutput.scrollTop = logOutput.scrollHeight;
     } else {
       hidePreview();
     }
