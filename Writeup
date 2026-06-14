@@ -1,0 +1,57 @@
+Project Title
+BuildBack — Time Travel Debugger for GitHub Repositories
+
+Aim
+To build a web-based tool that lets developers clone any public GitHub repository, browse its commit history, and run a Docker build on any past commit — so they can see how the project behaved at that point in time.
+
+Problem It Solves
+When a bug appears after many commits, it is hard to know which change caused it. BuildBack makes this easier by letting users pick any commit, build that exact snapshot, and view live logs and a running preview — like “time travel” through the project’s history.
+
+How It Works
+1. User pastes a GitHub URL in the web UI.
+2. The backend clones the repo using Git (simple-git).
+3. The last 50 commits are shown in the dashboard.
+4. User selects a commit and clicks Build.
+5. The system checks out that commit and runs Docker build + run (or simulates it in mock mode).
+6. Build logs stream to the UI in real time using Server-Sent Events (SSE).
+7. On success, a live preview of the container is shown.
+8. All builds are saved in a local build history (builds.json).
+
+Architecture
+* Frontend: HTML, CSS, Vanilla JavaScript (single-page app)
+* Backend: Node.js + Express REST API
+* Git operations: gitOps.js — clone, log, checkout
+* Docker operations: dockerOps.js — build, run, port mapping
+* Storage: buildStore.js — persists build records in JSON
+* CI integration: Jenkinsfile — Jenkins pipeline posts build results to /api/record
+
+Key Features
+* Works with any public GitHub repository
+* Real-time streaming build logs (SSE)
+* Docker-based builds with live container preview
+* Mock mode for demos without Docker
+* Build history dashboard
+* Jenkins CI/CD integration
+
+Jenkins Integration
+A Jenkins pipeline is defined in the Jenkinsfile. It:
+1. Checks out the repo from GitHub
+2. Installs Node dependencies
+3. Builds and smoke-tests a Docker image
+4. Sends the result to BuildBack via POST /api/record
+This lets external CI builds appear on the BuildBack dashboard alongside UI-triggered builds.
+
+Tech Stack
+Layer	Technology
+Runtime	Node.js 18+
+Server	Express.js
+Git	simple-git
+Containers	Docker
+Frontend	HTML, CSS, JavaScript
+Streaming	Server-Sent Events (SSE)
+CI/CD	Jenkins (Declarative Pipeline)
+One-Line Summary
+BuildBack is a time-travel debugging platform that clones GitHub repos, builds any historical commit in Docker, streams logs live, and integrates with Jenkins for CI/CD visibility.
+
+You can shorten this further to 3–4 sentences if the exam asks for a very brief description:
+BuildBack is a full-stack web application that clones GitHub repositories and lets users build and preview any past commit using Docker. It uses Node.js/Express on the backend, a vanilla JavaScript frontend, Git for version control operations, and Server-Sent Events for real-time log streaming. A Jenkins pipeline automates checkout, dependency install, Docker build/run, and reports results back to the BuildBack dashboard. The project demonstrates DevOps concepts including CI/CD, containerization, and version-controlled build reproducibility.
