@@ -39,7 +39,7 @@ BuildBack/
 
 ---
 
-## 🛠️ Prerequisites
+## 🛠️ Prerequisites:
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
@@ -50,7 +50,7 @@ BuildBack/
 
 ---
 
-## 🚦 Step-by-Step Setup
+## 🚦 Step-by-Step :
 
 ### 1 — Clone this project and install dependencies
 
@@ -96,7 +96,7 @@ Visit **http://localhost:3000** in your browser.
 
 ---
 
-## 🌍 How to Get It to Work for ANY Repo
+## 🌍 How to Get It to Work for ANY Repo:
 
 BuildBack is designed to work dynamically with any public repository.
 
