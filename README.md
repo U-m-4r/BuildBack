@@ -1,10 +1,10 @@
-# BuildBack — Time Travel Debugger for GitHub Repos
+# BuildBack — Time Travel Debugger for GitHub Repos:
 
 > Clone any GitHub repository, step through its commit history, and trigger a Docker build against any snapshot — with real-time streaming logs, a persistent build history dashboard, and an immersive live Docker preview.
 
 ---
 
-## 🚀 Key Features
+## 🚀 Key Features:
 
 *   **Universal Repo Support**: Paste *any* public GitHub URL, and BuildBack will clone it and extract its commit history.
 *   **Time Travel Debugging**: Pick any commit from the history and hit "Build" to see exactly how the code behaved at that point in time.
@@ -14,7 +14,7 @@
 
 ---
 
-## 📂 Folder Structure
+## 📂 Folder Structure:
 
 ```text
 BuildBack/
